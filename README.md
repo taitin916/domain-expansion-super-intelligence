@@ -4,7 +4,7 @@
 
 ### Compare methods for a problem under a permitted deficiency fixed in advance.
 
-[![Skill](https://img.shields.io/badge/skill-deficiency--equation-7c3aed)](#install) [![Examples](https://img.shields.io/badge/examples-runnable-16a34a)](#runnable-examples) [![License](https://img.shields.io/badge/license-CC0%201.0-lightgrey)](LICENSE)
+[![Skill](https://img.shields.io/badge/skill-domain--expansion--super--intelligence-7c3aed)](#install) [![Examples](https://img.shields.io/badge/examples-runnable-16a34a)](#runnable-examples) [![License](https://img.shields.io/badge/license-CC0%201.0-lightgrey)](LICENSE)
 
 `SAT` · `UNSAT` · `Knapsack` · `Subset Sum` · `TSP` · `Graph Colouring` · `Exact Cover` · `Sudoku`
 
@@ -61,9 +61,15 @@ Download [`SKILL.md`](SKILL.md) and add it to your custom skills folder,
 keeping the name `SKILL.md`, or clone the repository:
 
 ```bash
-git clone https://github.com/taitin916/deficiency-equation-skill.git
-cd deficiency-equation-skill
+git clone https://github.com/taitin916/domain-expansion-super-intelligence.git
+cd domain-expansion-super-intelligence
 ```
+
+## Guides by field
+
+Ten guides map the same equation onto different fields — programming websites and features, algorithms, machine learning, scientific computing, physics, chemistry and materials, biology and genomics, medicine and health systems, robotics and engineering, and logistics, energy, and operations:
+
+**[Read the guides](guides/README.md)**
 
 ## Runnable examples
 
@@ -141,6 +147,7 @@ above.
 | [`VERSION.md`](VERSION.md) | Skill name and `SKILL.md` sha256 |
 | [`scripts/`](scripts/) | Reference implementation and its tests |
 | [`examples/`](examples/) | Runnable famous-problem examples |
+| [`guides/`](guides/) | Ten field guides: programming, science, engineering, operations |
 | [`deficiency-records-20261222.zip`](deficiency-records-20261222.zip) | Revised experiment records: 12 sessions |
 | [`LICENSE`](LICENSE) | CC0 1.0 — public domain, shared knowledge |
 
