@@ -16,3 +16,5 @@ Each guide maps one field onto the same equation, $G=(\mu,\gamma,A,\delta_{\max}
 | 10 | [Logistics, Energy, and Operations](10-logistics-energy-operations.md) | Logistics, energy, and operations |
 
 Start with the [skill](../SKILL.md), then read the guide closest to your problem. The [runnable examples](../examples/) show the measurement on famous problems.
+
+Front page: [../README.md](../README.md)

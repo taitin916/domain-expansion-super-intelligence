@@ -58,7 +58,8 @@ $C/C_{ref}-1$; the two forms are not the same number.
 ## Install
 
 Download [`SKILL.md`](SKILL.md) and add it to your custom skills folder,
-keeping the name `SKILL.md`, or clone the repository:
+keeping the name `SKILL.md`, or download the packaged skill file
+[`domain-expansion-super-intelligence.skill`](domain-expansion-super-intelligence.skill), or clone the repository:
 
 ```bash
 git clone https://github.com/taitin916/domain-expansion-super-intelligence.git
@@ -73,7 +74,7 @@ Ten guides map the same equation onto different fields — programming websites 
 
 ## Runnable examples
 
-The examples live in `examples/`, one folder per problem type, each with
+The examples live in [`examples/`](examples/), one folder per problem type, each with
 `run.py` and `problem.txt`:
 
 ```bash
@@ -101,7 +102,7 @@ the examples use. Local search cannot certify UNSAT.
 
 ## Reference implementation
 
-`scripts/deficiency_equation.py` implements decision and objective
+[`scripts/deficiency_equation.py`](scripts/deficiency_equation.py) implements decision and objective
 deficiency, aggregate deficiency, Wilson intervals, $E=1+R$, effort ratio
 and loss, repeated-case mean effort and breakeven, constrained method
 selection, and the success test $\delta\le\delta_{\max}$.
@@ -144,6 +145,7 @@ above.
 | File | What it is |
 | --- | --- |
 | [`SKILL.md`](SKILL.md) | The skill: equation, coefficients, procedure, losing tests |
+| [`domain-expansion-super-intelligence.skill`](domain-expansion-super-intelligence.skill) | The packaged skill file, ready to install |
 | [`VERSION.md`](VERSION.md) | Skill name and `SKILL.md` sha256 |
 | [`scripts/`](scripts/) | Reference implementation and its tests |
 | [`examples/`](examples/) | Runnable famous-problem examples |
@@ -154,3 +156,5 @@ above.
 ## License
 
 [CC0 1.0 Universal](LICENSE) — public domain. Use it, share it, build on it.
+
+Related repository: [P-vs-NP](https://github.com/taitin916/P-vs-NP) — the door: the thesis, the papers, and the closing essay.
