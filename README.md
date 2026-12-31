@@ -158,3 +158,11 @@ above.
 [CC0 1.0 Universal](LICENSE) — public domain. Use it, share it, build on it.
 
 Related repository: [P-vs-NP](https://github.com/taitin916/P-vs-NP) — the door: the thesis, the papers, and the closing essay.
+
+---
+
+## A note — ملاحظة
+
+This is not an attempt to win any prize. This is an attempt to spread knowledge and benefit for humanity, and nothing more.
+
+هذه ليست محاولة لكسب اي جائزة.. هذه محاولة لنشر العلم والمنفعة للانسانية وليس اكثر.
