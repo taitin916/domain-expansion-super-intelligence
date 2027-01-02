@@ -1,5 +1,7 @@
 # Guide: Logistics, Energy, and Operations
 
+*Mapping only: this guide puts the field into the equation; it carries no measured cases yet. The measurement form is in the [skill](../SKILL.md) and the [runnable examples](../examples/).*
+
 Use this guide for routing, scheduling, inventory, maintenance, energy dispatch, and resource allocation. These problems reward repeated-case recognition, but stale stored plans can become the largest source of deficiency.
 
 Back to the [guide index](README.md) · [Skill](../SKILL.md) · [Runnable examples](../examples/)

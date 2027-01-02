@@ -3,13 +3,18 @@
 The governing system is G = (mu, gamma, A, delta_max, pi):
 inclination, goal, prior cases, permitted deficiency, context.
 A method is admissible only when its measured deficiency does not exceed
-delta_max. Among admissible methods, the equation selects least effort.
+delta_max and its case was not censored by the declared budget. Among
+admissible methods, the equation selects least effort. Censored cases are
+neither success nor failure: they stay out of delta and are reported as a
+censored fraction beside it.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 from dataclasses import dataclass
 from math import ceil, isfinite, sqrt
-from typing import Iterable, Optional, Sequence
+from typing import Iterable, Mapping, Optional, Sequence
 
 
 @dataclass(frozen=True)
@@ -19,6 +24,12 @@ class Measurement:
     effort: float              # declared operation count C
     correct: bool = True
     value: Optional[float] = None
+    censored: bool = False     # stopped by the budget before a verdict
+
+    def __post_init__(self) -> None:
+        _check_probability(self.deficiency, "deficiency")
+        if not isfinite(self.effort) or self.effort < 0:
+            raise ValueError("effort must be finite and nonnegative")
 
     @property
     def efficiency(self) -> float:
@@ -28,6 +39,11 @@ class Measurement:
 def _check_probability(x: float, name: str) -> None:
     if not isfinite(x) or not 0.0 <= x <= 1.0:
         raise ValueError(f"{name} must be finite and in [0, 1]")
+
+
+def _check_effort(x: float, name: str) -> None:
+    if not isfinite(x) or x < 0:
+        raise ValueError(f"{name} must be finite and nonnegative")
 
 
 def deficiency_decision(correct: bool, verified: bool = True) -> float:
@@ -47,17 +63,77 @@ def deficiency_minimization(achieved: float, optimum: float) -> float:
     return min(1.0, max(0.0, (achieved - optimum) / scale))
 
 
+def effort_deficiency(effort_method: float, effort_reference: float) -> float:
+    """delta_effort = max(0, 1 - C_ref / C), clamped at zero.
+
+    A method cheaper than the reference has effort deficiency zero; its
+    saving is reported by the effort ratio, not by a negative deficiency.
+    Zero counted effort is deficiency zero. The reference must be positive:
+    a zero reference measures nothing.
+    """
+    _check_effort(effort_method, "effort_method")
+    if not isfinite(effort_reference) or effort_reference <= 0:
+        raise ValueError("effort_reference must be finite and positive")
+    if effort_method == 0:
+        return 0.0
+    return max(0.0, 1.0 - effort_reference / effort_method)
+
+
 def aggregate_deficiency(deficiencies: Sequence[float]) -> float:
-    """Mean deficiency over cases; for 0/1 decision loss this is failure rate."""
+    """Mean deficiency over observed cases; for 0/1 loss this is failure rate."""
     if not deficiencies:
-        raise ValueError("at least one case is required")
+        raise ValueError("at least one observed case is required")
     for d in deficiencies:
         _check_probability(d, "deficiency")
     return sum(deficiencies) / len(deficiencies)
 
 
+def censored_fraction(censored: int, cases: int) -> float:
+    """Share of cases stopped by the budget before a verdict, in [0, 1]."""
+    if cases <= 0 or not 0 <= censored <= cases:
+        raise ValueError("require 0 <= censored <= cases and cases > 0")
+    return censored / cases
+
+
+@dataclass(frozen=True)
+class CensoredAggregate:
+    """Delta over observed cases, with the censored fraction beside it.
+
+    deficiency is None when every case is censored: unmeasured, not zero.
+    """
+    deficiency: Optional[float]
+    censored_fraction: float
+    observed: int
+    censored: int
+
+    @property
+    def cases(self) -> int:
+        return self.observed + self.censored
+
+
+def aggregate_with_censoring(deficiencies: Sequence[float],
+                             censored: int = 0) -> CensoredAggregate:
+    """Aggregate observed deficiencies; censored cases never enter delta."""
+    if censored < 0:
+        raise ValueError("censored must be nonnegative")
+    if not deficiencies and censored == 0:
+        raise ValueError("at least one case is required")
+    delta = aggregate_deficiency(deficiencies) if deficiencies else None
+    total = len(deficiencies) + censored
+    return CensoredAggregate(
+        deficiency=delta,
+        censored_fraction=censored_fraction(censored, total),
+        observed=len(deficiencies),
+        censored=censored,
+    )
+
+
 def wilson_interval(failures: int, cases: int, z: float = 1.959963984540054):
-    """Wilson score interval for a binomial failure/deficiency rate."""
+    """Wilson score interval for a binomial failure/deficiency rate.
+
+    The denominator is observed cases; censored cases are reported beside
+    the rate, not inside it.
+    """
     if cases <= 0 or not 0 <= failures <= cases:
         raise ValueError("require 0 <= failures <= cases and cases > 0")
     p = failures / cases
@@ -75,8 +151,9 @@ def effort(reprocessing: float) -> float:
 
 
 def effort_ratio(effort_method: float, effort_reference: float) -> float:
-    if effort_method < 0 or effort_reference <= 0:
-        raise ValueError("efforts must be nonnegative with positive reference")
+    _check_effort(effort_method, "effort_method")
+    if not isfinite(effort_reference) or effort_reference <= 0:
+        raise ValueError("effort_reference must be finite and positive")
     return effort_method / effort_reference
 
 
@@ -114,12 +191,15 @@ def select_method(measurements: Iterable[Measurement],
                   delta_max: float) -> Optional[Measurement]:
     """The usable equation: least effort subject to delta <= delta_max.
 
-    Ties are broken by lower deficiency, then method name for determinism.
-    Returns None if no measured method satisfies the externally fixed limit.
+    Censored measurements are unmeasured at the declared budget: neither
+    admissible nor failed, and never selected. Ties are broken by lower
+    deficiency, then method name for determinism. Returns None if no
+    measured method satisfies the externally fixed limit.
     """
     _check_probability(delta_max, "delta_max")
     admissible = [m for m in measurements
-                  if m.correct and m.deficiency <= delta_max]
+                  if m.correct and not m.censored
+                  and m.deficiency <= delta_max]
     if not admissible:
         return None
     return min(admissible, key=lambda m: (m.effort, m.deficiency, m.method))
@@ -130,3 +210,16 @@ def success(deficiency: float, delta_max: float = 0.0001) -> bool:
     _check_probability(deficiency, "deficiency")
     _check_probability(delta_max, "delta_max")
     return deficiency <= delta_max
+
+
+def declaration_hash(declaration: Mapping) -> str:
+    """Freeze a declaration: sha256 of its canonical JSON form.
+
+    Keys are sorted and separators fixed, so the same declaration always
+    hashes the same and any edited factor changes the hash. Record the
+    hash before the first run; a different hash after the run means a new
+    declaration, and the measurement starts again under it.
+    """
+    canonical = json.dumps(declaration, sort_keys=True,
+                           separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()

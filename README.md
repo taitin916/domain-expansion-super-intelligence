@@ -151,6 +151,10 @@ above.
 | [`examples/`](examples/) | Runnable famous-problem examples |
 | [`guides/`](guides/) | Ten field guides: programming, science, engineering, operations |
 | [`deficiency-records-20261222.zip`](deficiency-records-20261222.zip) | Revised experiment records: 12 sessions |
+| [`START-HERE-EN.md`](START-HERE-EN.md) · [`START-HERE-AR.md`](START-HERE-AR.md) | One question first: the equation, a one-minute run, where to go next |
+| [`TRY-AND-AVOID-EN.md`](TRY-AND-AVOID-EN.md) · [`TRY-AND-AVOID-AR.md`](TRY-AND-AVOID-AR.md) | What to try, and the measurements that do not count |
+| [`RECORDS-INDEX.md`](RECORDS-INDEX.md) | The records archive, session by session |
+| [`MANIFEST.txt`](MANIFEST.txt) | sha256 of every file in this repository |
 | [`LICENSE`](LICENSE) | CC0 1.0 — public domain, shared knowledge |
 
 ## License
@@ -158,6 +162,30 @@ above.
 [CC0 1.0 Universal](LICENSE) — public domain. Use it, share it, build on it.
 
 Related repository: [P-vs-NP](https://github.com/taitin916/P-vs-NP) — the door: the thesis, the papers, and the closing essay.
+
+
+## Current version — النسخة الحالية
+
+Version of 2027-01-02. The skill declares its equation before work,
+freezes the declaration with a prediction and a losing condition, reports
+the censored fraction beside $\delta$ always, and repairs symptom and
+cause together without relaxing $\delta_{\max}$ backward. The examples
+stop at a declared `--budget` and read CENSORED, verify every result
+independently, name their spread reference as spread, and reject
+malformed input instead of solving a different problem.
+
+Start with one question in [START-HERE-EN.md](START-HERE-EN.md) ·
+[START-HERE-AR.md](START-HERE-AR.md), then
+[TRY-AND-AVOID-EN.md](TRY-AND-AVOID-EN.md) ·
+[TRY-AND-AVOID-AR.md](TRY-AND-AVOID-AR.md). The records archive is
+indexed in [RECORDS-INDEX.md](RECORDS-INDEX.md), and every file's sha256
+is in [MANIFEST.txt](MANIFEST.txt).
+
+Reservation, once: the guides map fields into the equation and carry no
+measured cases yet, and the skill's losing tests are declared in
+[SKILL.md](SKILL.md) and waiting to be run. Declare your equation, fix
+$\delta_{\max}$ before you measure, run your cases, and bring back what
+happened, with its denominator and censored fraction beside it.
 
 ---
 

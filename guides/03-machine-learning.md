@@ -1,5 +1,7 @@
 # Guide: Machine Learning and Model Selection
 
+*Mapping only: this guide puts the field into the equation; it carries no measured cases yet. The measurement form is in the [skill](../SKILL.md) and the [runnable examples](../examples/).*
+
 Use this guide when comparing models, features, prompts, retrieval methods, thresholds, or training recipes. It separates model quality from serving effort and prevents a cheaper model from winning by silently lowering the standard.
 
 Back to the [guide index](README.md) · [Skill](../SKILL.md) · [Runnable examples](../examples/)

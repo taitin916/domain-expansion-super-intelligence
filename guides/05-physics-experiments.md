@@ -1,5 +1,7 @@
 # Guide: Physics: Experiments and Measurement Design
 
+*Mapping only: this guide puts the field into the equation; it carries no measured cases yet. The measurement form is in the [skill](../SKILL.md) and the [runnable examples](../examples/).*
+
 Use this guide when designing measurements, detector settings, calibration procedures, or analysis pipelines. It helps decide where additional effort actually reduces deficiency and where it only adds cost.
 
 Back to the [guide index](README.md) · [Skill](../SKILL.md) · [Runnable examples](../examples/)

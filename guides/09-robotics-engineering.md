@@ -1,5 +1,7 @@
 # Guide: Robotics and Engineering Systems
 
+*Mapping only: this guide puts the field into the equation; it carries no measured cases yet. The measurement form is in the [skill](../SKILL.md) and the [runnable examples](../examples/).*
+
 Use this guide when comparing controllers, planners, sensors, mechanical designs, manufacturing settings, or maintenance policies. It connects performance deficiency with energy, wear, safety, and verification in the physical world.
 
 Back to the [guide index](README.md) · [Skill](../SKILL.md) · [Runnable examples](../examples/)

@@ -1,5 +1,7 @@
 # Guide: Programming: Websites and New Features
 
+*Mapping only: this guide puts the field into the equation; it carries no measured cases yet. The measurement form is in the [skill](../SKILL.md) and the [runnable examples](../examples/).*
+
 Use this guide when choosing how to implement a website, page, API, or product feature: rendering strategy, caching, database access, search, queues, or a new user-facing capability. The skill does not write the feature for you; it governs the decision before code becomes production reality.
 
 Back to the [guide index](README.md) · [Skill](../SKILL.md) · [Runnable examples](../examples/)

@@ -1,5 +1,7 @@
 # Guide: Chemistry and Materials Discovery
 
+*Mapping only: this guide puts the field into the equation; it carries no measured cases yet. The measurement form is in the [skill](../SKILL.md) and the [runnable examples](../examples/).*
+
 Use this guide when comparing synthesis routes, screening methods, computational chemistry levels, catalysts, formulations, or material candidates. It keeps predicted performance, measured performance, safety, and cost in one declared frame.
 
 Back to the [guide index](README.md) · [Skill](../SKILL.md) · [Runnable examples](../examples/)

@@ -1,5 +1,7 @@
 # Guide: Scientific Computing and Simulation
 
+*Mapping only: this guide puts the field into the equation; it carries no measured cases yet. The measurement form is in the [skill](../SKILL.md) and the [runnable examples](../examples/).*
+
 Use this guide when choosing numerical methods, meshes, time steps, solvers, surrogate models, or simulation settings. The central question is how much numerical deficiency is permitted for the decision the simulation must support.
 
 Back to the [guide index](README.md) · [Skill](../SKILL.md) · [Runnable examples](../examples/)

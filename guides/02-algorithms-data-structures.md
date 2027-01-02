@@ -1,5 +1,7 @@
 # Guide: Algorithms and Data Structures
 
+*Mapping only: this guide puts the field into the equation; it carries no measured cases yet. The measurement form is in the [skill](../SKILL.md) and the [runnable examples](../examples/).*
+
 Use this guide when choosing an algorithm or data structure for search, sorting, graph problems, constraint solving, scheduling, compression, or repeated queries. It is the closest guide to the runnable examples in this repository.
 
 Back to the [guide index](README.md) · [Skill](../SKILL.md) · [Runnable examples](../examples/)

@@ -1,5 +1,7 @@
 # Guide: Biology and Genomics
 
+*Mapping only: this guide puts the field into the equation; it carries no measured cases yet. The measurement form is in the [skill](../SKILL.md) and the [runnable examples](../examples/).*
+
 Use this guide when comparing sequencing strategies, variant callers, alignment methods, assay designs, protein models, or experimental protocols. It is built for noisy data, replicates, and strong reference methods.
 
 Back to the [guide index](README.md) · [Skill](../SKILL.md) · [Runnable examples](../examples/)

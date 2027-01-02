@@ -1,5 +1,7 @@
 # Guide: Medicine and Health Systems
 
+*Mapping only: this guide puts the field into the equation; it carries no measured cases yet. The measurement form is in the [skill](../SKILL.md) and the [runnable examples](../examples/).*
+
 Use this guide for evaluating diagnostic pathways, triage rules, scheduling, monitoring, and health-system operations. It supports measurement and governance; it does not replace clinical judgment, ethics review, or regulatory approval.
 
 Back to the [guide index](README.md) · [Skill](../SKILL.md) · [Runnable examples](../examples/)
